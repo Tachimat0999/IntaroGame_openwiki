@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>U字磁石の大冒険 図鑑</title>
+<meta name="description" content="U字磁石の大冒険の図鑑。アイテム・敵・ワナを、ゲームの図鑑と同じ順・同じ説明で載せています。">
+<style>
+:root{color-scheme:dark;--bg:#1e1a17;--card:#2a2420;--ink:#efe8de;--sub:#b3a797;--acc:#ffd27a;--line:#3d352e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,sans-serif;overflow-x:clip;line-break:strict}
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);padding:10px 12px;border-bottom:1px solid var(--line)}
+.row{display:flex;gap:10px;align-items:center;max-width:820px;margin:0 auto}
+.bar h1{font-size:16px;font-weight:600;margin:0;white-space:nowrap}
+.bar h1 a{color:var(--ink);text-decoration:none}
+#q{flex:1;font-size:16px;padding:8px 12px;border-radius:10px;border:1px solid #6a5d50;background:#2b2520;color:var(--ink);min-height:42px;width:100%}
+#q:focus-visible{outline:2px solid var(--acc)}
+.wrap{padding:12px 12px 40px;max-width:820px;margin:0 auto}
+.dg{display:flex;flex-wrap:wrap;gap:8px}
+.dg a{background:#5a4730;color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:999px;font-size:14px;min-height:40px;display:inline-flex;align-items:center;white-space:nowrap}
+.dg a.on{background:var(--acc);color:#2a2420;font-weight:600}
+.dg a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.tabs a{font-size:15px;padding:8px 16px}
+h2{font-size:14px;color:var(--acc);margin:18px 0 8px;font-weight:600}
+.cnt{font-size:13px;color:var(--sub);margin:12px 0}
+.zk{background:var(--card);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+.zh{display:flex;gap:12px;align-items:center}
+.gl{flex:none;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;box-shadow:0 0 0 2px #6a4a24cc}
+.zn{font-weight:600;font-size:16px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.zn .no{font-size:12px;color:var(--sub);font-weight:400;white-space:nowrap}
+.zs{font-size:13px;color:var(--acc);margin-top:2px}
+.zb{display:flex;gap:10px;align-items:flex-start;margin-top:8px}
+.zd{flex:1;font-size:14px;padding:8px 10px;border:1px dashed #8a7a6299;border-radius:8px;white-space:pre-line;overflow-wrap:anywhere}
+.zi{flex:none;width:112px;height:112px;border-radius:8px;background:#2c3440;object-fit:cover}
+.sl{display:flex;gap:10px;align-items:center;margin-top:6px;font-size:13px}.sl b{flex:none;width:30px;height:30px;border-radius:6px;background:#5a4730;color:var(--acc);display:flex;align-items:center;justify-content:center;font-size:16px}
+.za{font-size:13px;color:#d8d0c4;margin-top:6px}.za .k{color:var(--sub)}
+.nw{white-space:nowrap}
+mark{background:#6b5a2a;color:inherit;border-radius:3px}
+.ft{font-size:12px;color:#8d8275;margin-top:24px}
+@media (max-width:420px){.zi{width:88px;height:88px}}
+</style></head><body>
+<div class="bar"><div class="row"><h1><a href="#item">U字磁石の大冒険 図鑑</a></h1></div></div>
+<div class="wrap">
+<div class="dg tabs" id="tabs"></div>
+<div class="row" style="margin-top:10px"><input id="q" type="search" placeholder="名前や説明で探す" autocomplete="off" aria-label="名前や説明で探す"></div>
+<div id="view"><p class="cnt">読み込み中…</p></div>
+<p class="ft" id="ft"></p>
+</div>
+<script>
+{
+// 中身は zukan.json（IntaroGame の tools/export_public_zukan.sh で書き出す）。絵は img/種類/名前.jpg
+let Z=null;
+const view=document.getElementById('view'),q=document.getElementById('q'),tabs=document.getElementById('tabs');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// 数字と単位・カタカナの語・括弧の中を途中で改行しない
+const NW=/([+\-＋－]?[0-9０-９][0-9０-９,，.]*(?:円|階|ターン|個|本|回|枚|マス|倍|％|%|割|歩|部屋|人|匹|つ|番目)?|[ァ-ヺー・ヽヾ]{2,}|【[^】]{1,12}】|「[^」]{1,8}」|（[^）]{1,8}）)/g;
+const nw1=s=>esc(s).replace(NW,m=>'<span class="nw">'+m+'</span>');
+// 行の最後を1〜2文字だけにしないよう、各行の終わりの5文字ほどはまとめる（数字や語の途中では切らない）
+const nw=s=>String(s??'').split('\n').map(l=>{if(l.length<10)return nw1(l);let b=l.length-5;for(const m of l.matchAll(NW))if(m.index<b&&m.index+m[0].length>b)b=m.index;return nw1(l.slice(0,b))+'<span class="nw">'+nw1(l.slice(b))+'</span>';}).join('\n');
+const hi=(h,ws)=>{ws.forEach(w=>{const e=esc(w).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');h=h.replace(new RegExp('(?![^<]*>)'+e,'gi'),m=>'<mark>'+m+'</mark>');});return h;};
+const ink=c=>{const m=/^#?([0-9a-f]{6})$/i.exec(c||'');if(!m)return '#fff';const n=parseInt(m[1],16),l=((n>>16&255)*.3+(n>>8&255)*.59+(n&255)*.11)/255;return l>.6?'#2a2420':'#fff';};
+function card(k,e,ws){
+ const c=/^#?[0-9a-f]{6}$/i.test(e.c||'')?(e.c[0]==='#'?e.c:'#'+e.c):'#808080';
+ const s=e.s?'<div class="zs">'+e.s.split('　').filter(Boolean).map(x=>'<span class="nw">'+esc(x)+'</span>').join('　')+'</div>':'';
+ const img=e.img?'<img class="zi" loading="lazy" alt="'+esc(e.name)+'の3Dモデル" src="img/'+k+'/'+encodeURIComponent(e.img)+'.jpg" onerror="this.remove()">':'';
+ const at=e.at?'<div class="za"><span class="k">出る所：</span>'+(e.at.length?e.at.map(([n,rs])=>'<span class="nw">'+esc(n)+' '+rs.map(esc).join('・')+'</span>').join('、'):'（どの階にも出ない）')+'</div>':'';
+ return '<div class="zk"><div class="zh"><span class="gl" style="background:'+c+';color:'+ink(c)+'">'+esc(e.g)+'</span><div><div class="zn"><span class="no">No.'+e.no+'</span><span>'+hi(nw(e.name),ws)+'</span></div>'+s+'</div></div>'
+  +'<div class="zb">'+img+(e.d?'<div class="zd">'+hi(nw(e.d),ws)+'</div>':'')+'</div>'
+  +(e.seal?'<div class="sl"><b>'+esc(e.seal[0])+'</b><span>'+nw(e.seal[1])+'</span></div>':'')+at+'</div>';
+}
+function show(){
+ if(!Z)return;
+ const [k0,g0]=location.hash.slice(1).split('~'),k=['item','enemy','trap'].includes(k0)?k0:'item';
+ tabs.innerHTML=['item','enemy','trap'].map(x=>'<a href="#'+x+'"'+(x===k?' class="on" aria-current="page"':'')+'>'+esc(Z.tab[x])+'</a>').join('');
+ const ws=q.value.trim().split(/\s+/).filter(Boolean),hit=e=>ws.every(w=>(e.name+'\n'+e.d).toLowerCase().includes(w.toLowerCase()));
+ let h='';
+ if(ws.length){   // 探すときは今のタブの中を全部（アイテムは種類をまたいで）
+  const l=k==='item'?Z.item.flatMap(g=>g.list.filter(hit).map(e=>[g,e])):Z[k].filter(hit).map(e=>[null,e]);
+  h='<p class="cnt">「'+esc(q.value.trim())+'」 '+l.length+'件</p>'+l.map(([g,e])=>(g?'<h2>'+esc(g.n)+'</h2>':'')+card(k,e,ws)).join('');
+ }else if(k==='item'){
+  const gi=Math.max(0,Math.min(Z.item.length-1,parseInt(g0,10)||0)),g=Z.item[gi];
+  h='<h2>種類</h2><div class="dg">'+Z.item.map((x,i)=>'<a href="#item~'+i+'"'+(i===gi?' class="on"':'')+'>'+esc(x.n)+'（'+x.list.length+'）</a>').join('')+'</div><h2>'+esc(g.n)+'（'+g.list.length+'）</h2>'+g.list.map(e=>card(k,e,ws)).join('');
+ }else h='<h2>'+esc(Z.tab[k])+'（'+Z[k].length+'）</h2>'+Z[k].map(e=>card(k,e,ws)).join('');
+ view.innerHTML=h;
+}
+let qt=0;q.addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(show,150);});
+addEventListener('hashchange',()=>{show();scrollTo(0,0);});
+fetch('zukan.json',{cache:'no-cache'}).then(r=>r.json()).then(z=>{Z=z;document.getElementById('ft').textContent='ゲームの版 '+z.ver+' の図鑑です。';show();})
+ .catch(()=>view.innerHTML='<p class="cnt">図鑑を読み込めませんでした。時間をおいて開き直してください。</p>');
+}
+</script>
+</body></html>
