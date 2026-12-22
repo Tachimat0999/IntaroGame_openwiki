@@ -29,7 +29,7 @@ h2{font-size:14px;color:var(--acc);margin:18px 0 8px;font-weight:600}
 .zd{flex:1;font-size:14px;padding:8px 10px;border:1px dashed #8a7a6299;border-radius:8px;white-space:pre-line;overflow-wrap:anywhere}
 .zi{flex:none;width:112px;height:112px;border-radius:8px;background:#2c3440;object-fit:cover}
 .sl{display:flex;gap:10px;align-items:center;margin-top:6px;font-size:13px}.sl b{flex:none;width:30px;height:30px;border-radius:6px;background:#5a4730;color:var(--acc);display:flex;align-items:center;justify-content:center;font-size:16px}
-.za{font-size:13px;color:#d8d0c4;margin-top:6px}.za .k{color:var(--sub)}
+.za{font-size:13px;color:#d8d0c4;margin-top:6px}.za .k,.sl .k{color:var(--sub)}
 .nw{white-space:nowrap}
 mark{background:#6b5a2a;color:inherit;border-radius:3px}
 .ft{font-size:12px;color:#8d8275;margin-top:24px}
@@ -62,7 +62,7 @@ function card(k,e,ws){
  const at=e.at?'<div class="za"><span class="k">出る所：</span>'+(e.at.length?e.at.map(([n,rs])=>'<span class="nw">'+esc(n)+' '+rs.map(esc).join('・')+'</span>').join('、'):'（どの階にも出ない）')+'</div>':'';
  return '<div class="zk"><div class="zh"><span class="gl" style="background:'+c+';color:'+ink(c)+'">'+esc(e.g)+'</span><div><div class="zn"><span class="no">No.'+e.no+'</span><span>'+hi(nw(e.name),ws)+'</span></div>'+s+'</div></div>'
   +'<div class="zb">'+img+(e.d?'<div class="zd">'+hi(nw(e.d),ws)+'</div>':'')+'</div>'
-  +(e.seal?'<div class="sl"><b>'+esc(e.seal[0])+'</b><span>'+nw(e.seal[1])+'</span></div>':'')+at+'</div>';
+  +(e.seal?'<div class="sl"><b>'+esc(e.seal[0])+'</b><span>'+nw(e.seal[1])+'</span></div>':'')+(e.fuse?'<div class="sl"><b>'+esc(e.fuse[0])+'</b><span><span class="k">'+esc(e.fuse[2])+'</span><br>'+nw(e.fuse[1])+'</span></div>':'')+at+'</div>';
 }
 function show(){
  if(!Z)return;
